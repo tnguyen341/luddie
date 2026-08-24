@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Restaurant {
+  id            String    @id @default(uuid())
+  name          String
+  rating        Float     @default(1500)
+  gamesPlayed   Int       @default(0)
+  categoryId    String
+  occasionTags  String[]
+  placeId       String    @unique
+  lastDraftedAt DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@map("restaurants")
+}
+
+model PackResult {
+  id            String   @id @default(uuid())
+  userId        String?
+  restaurantIds String[]
+  winnerId      String
+  createdAt     DateTime @default(now())
+
+  @@map("pack_results")
+}
